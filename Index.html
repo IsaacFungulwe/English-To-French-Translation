@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multilingual Translator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Translator</h1>
+            <button id="dark-mode-toggle" title="Toggle Dark Mode">
+                <i class="fas fa-moon"></i>
+            </button>
+        </header>
+
+        <div class="wrapper">
+            <div class="controls">
+                <select id="from-lang">
+                    <option value="autodetect">Detect Language</option>
+                    <option value="en-GB" selected>English</option>
+                    <option value="fr-FR">French</option>
+                </select>
+                
+                <button class="exchange" id="exchange-btn"><i class="fas fa-exchange-alt"></i></button>
+                
+                <select id="to-lang">
+                    <option value="en-GB">English</option>
+                    <option value="fr-FR" selected>French</option>
+                </select>
+            </div>
+
+            <div class="text-areas">
+                <div class="input-box">
+                    <textarea id="from-text" spellcheck="false" placeholder="Enter text" maxlength="500">Hello, how are you</textarea>
+                    <div class="char-count"><span id="current-chars">18</span>/500</div>
+                    <div class="actions">
+                        <button id="from-listen"><i class="fas fa-volume-up"></i> Listen</button>
+                        <button id="from-copy"><i class="fas fa-copy"></i> Copy</button>
+                    </div>
+                </div>
+
+                <div class="input-box">
+                    <textarea id="to-text" spellcheck="false" readonly placeholder="Translation"></textarea>
+                    <div id="loader" class="loader hidden"></div>
+                    <div class="actions">
+                        <button id="to-listen"><i class="fas fa-volume-up"></i> Listen</button>
+                        <button id="to-copy"><i class="fas fa-copy"></i> Copy</button>
+                    </div>
+                </div>
+            </div>
+
+            <button id="translate-btn">Translate</button>
+        </div>
+        <div id="error-msg" class="error-msg hidden">Translation failed. Please try again.</div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
